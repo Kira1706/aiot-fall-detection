@@ -9,6 +9,7 @@ from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from fall_email_models import FallEmailDelivery
+from fall_reminder_service import enqueue_reminders
 from models import Account, AccountDevice, AlertNotification, FallEvent
 from fall_email_sender import send_fall_alert_email
 
@@ -54,6 +55,8 @@ def enqueue_event_emails(db: Session, event_id: int) -> int:
         )
         for notice in notices
     ])
+    # Lịch nhắc được lưu cùng transaction với thông báo đầu tiên.
+    enqueue_reminders(db, notices, now)
     # Hàm gọi phải commit cùng giao dịch chứa FallEvent.
     return len(notices)
 

@@ -16,6 +16,7 @@ from security_middleware import SecurityGateMiddleware, security_http_audit
 from security_config import validate_runtime_configuration, setup_stdout_logs
 from reliability_routes import router as reliability_router
 from admin_routes import router as admin_router, CONSOLE as ADMIN_CONSOLE_DIR
+from fall_model_routes import router as fall_model_router
 
 from auth_routes import router as auth_router
 from google_routes import router as google_router
@@ -95,6 +96,9 @@ app.include_router(reliability_router)
 # API thông báo bền vững và WebSocket cảnh báo thời gian thực.
 app.include_router(alerts_router)
 app.include_router(alerts_ws_router)
+
+# API phân phối mô hình Random Forest cho ESP32.
+app.include_router(fall_model_router)
 
 # Quản lý phiên bản model và cung cấp file model cho Edge Device.
 app.include_router(model_admin_router)
